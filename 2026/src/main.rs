@@ -1,0 +1,37 @@
+use std::{
+    fs,
+    path::{Path, PathBuf},
+};
+
+use anyhow::Result;
+use clap::Parser;
+
+mod day01;
+
+#[derive(Parser, Debug)]
+#[command(version, name = "aoc2026")]
+struct Args {
+    day: usize,
+    part: usize,
+    input: PathBuf,
+}
+
+const SOLUTIONS: &[(fn(&str) -> Result<i32>, fn(&str) -> Result<i32>)] =
+    &[(day01::part_one, day01::part_two)];
+
+fn main() -> anyhow::Result<()> {
+    let args = Args::parse();
+
+    let contents = fs::read_to_string(args.input)?;
+    let (part_one, part_two) = SOLUTIONS[args.day - 1];
+    println!(
+        "{}",
+        match args.part {
+            1 => part_one(&contents)?,
+            2 => part_two(&contents)?,
+            _ => panic!("Invalid part"),
+        }
+    );
+
+    Ok(())
+}
