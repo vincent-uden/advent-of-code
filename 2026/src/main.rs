@@ -7,6 +7,9 @@ use anyhow::Result;
 use clap::Parser;
 
 mod day01;
+mod day02;
+#[allow(dead_code)]
+mod todo;
 
 #[derive(Parser, Debug)]
 #[command(version, name = "aoc2026")]
@@ -16,8 +19,10 @@ struct Args {
     input: PathBuf,
 }
 
-const SOLUTIONS: &[(fn(&str) -> Result<i32>, fn(&str) -> Result<i32>)] =
-    &[(day01::part_one, day01::part_two)];
+const SOLUTIONS: &[(fn(&str) -> Result<i32>, fn(&str) -> Result<i32>)] = &[
+    (day01::part_one, day01::part_two),
+    (day02::part_one, day02::part_two),
+];
 
 fn main() -> anyhow::Result<()> {
     let args = Args::parse();

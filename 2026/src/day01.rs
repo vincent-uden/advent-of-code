@@ -31,7 +31,7 @@ pub fn part_two(data: &str) -> Result<i32> {
         .map(|line| line.parse::<i32>())
         .collect::<Result<Vec<_>, _>>()?;
 
-    let mut as_tuples = sorted_amounts(&ids);
+    let as_tuples = sorted_amounts(&ids);
 
     Ok(as_tuples[0].0 * as_tuples[1].0 * as_tuples[2].0)
 }
