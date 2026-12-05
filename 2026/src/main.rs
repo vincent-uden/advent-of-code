@@ -9,6 +9,7 @@ use clap::Parser;
 mod day01;
 mod day02;
 mod day03;
+mod day04;
 #[allow(dead_code)]
 mod todo;
 
@@ -24,6 +25,7 @@ const SOLUTIONS: &[(fn(&str) -> Result<i32>, fn(&str) -> Result<i32>)] = &[
     (day01::part_one, day01::part_two),
     (day02::part_one, day02::part_two),
     (day03::part_one, day03::part_two),
+    (day04::part_one, day04::part_two),
 ];
 
 fn main() -> anyhow::Result<()> {
